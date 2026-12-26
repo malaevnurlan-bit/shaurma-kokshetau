@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шаурма — Кокшетау</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ornament" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">☀</span>
+        <span class="brand__text">
+          <strong>Шаурма</strong>
+          <small>Кокшетау</small>
+        </span>
+      </a>
+      <a class="topbar__link" href="#contacts">Контакты</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Первый экран -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Вкусно и по-домашнему</p>
+          <h1>Шаурма <span>в Кокшетау</span></h1>
+          <p class="hero__lead">Горячая, сочная и всегда свежая. Собрали меню — выбирайте то, что настроение просит.</p>
+          <a class="button button--primary" href="#menu">Собрать заказ</a>
+          <div class="hero__facts">
+            <span>🕘 Ежедневно 9:00–23:00</span>
+            <span>📍 ул. Абая, 23</span>
+          </div>
+        </div>
+        <div class="hero__picture" aria-hidden="true">
+          <div class="plate">
+            <div class="plate__inner">
+              <span class="plate__emoji">🌯</span>
+              <span class="plate__sparkle plate__sparkle--1">✦</span>
+              <span class="plate__sparkle plate__sparkle--2">✦</span>
+              <span class="plate__sparkle plate__sparkle--3">✦</span>
+            </div>
+          </div>
+          <div class="hero__tag">Сделано с душой</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Меню -->
+    <section class="menu" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Выбирайте</p>
+          <h2>Наше меню</h2>
+          <p class="section-head__text">Все цены в тенге. Добавляйте позиции — внизу посчитаем сумму заказа.</p>
+        </div>
+
+        <div class="menu__sections" id="menu-sections">
+          <!-- Разделы меню появятся здесь из menu.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="contacts" id="contacts">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-head__eyebrow">Заходите</p>
+          <h2>Контакты</h2>
+        </div>
+        <div class="contacts__grid">
+          <div class="contact-card">
+            <span class="contact-card__icon" aria-hidden="true">📍</span>
+            <h3>Адрес</h3>
+            <p>Город Кокшетау<br>улица Абая, дом 23</p>
+          </div>
+          <div class="contact-card">
+            <span class="contact-card__icon" aria-hidden="true">🕘</span>
+            <h3>Часы работы</h3>
+            <p>Ежедневно<br>с 9:00 до 23:00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>Шаурма · Кокшетау</span>
+      <span>Учебный проект</span>
+    </div>
+  </footer>
+
+  <!-- Полоса заказа внизу экрана -->
+  <div class="order-bar" id="order-bar" hidden aria-live="polite">
+    <div class="container order-bar__inner">
+      <div class="order-bar__info">
+        <strong id="order-count">0 позиций</strong>
+        <span class="order-bar__sum" id="order-sum">0 ₸</span>
+      </div>
+      <button class="button button--ghost" type="button" id="cart-open">Корзина</button>
+    </div>
+  </div>
+
+  <!-- Окно корзины -->
+  <div class="cart-overlay" id="cart-overlay" hidden>
+    <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-panel__head">
+        <h2 id="cart-title">Корзина</h2>
+        <button class="cart-panel__close" type="button" id="cart-close" aria-label="Закрыть корзину">✕</button>
+      </div>
+      <div class="cart-panel__scroll">
+        <div class="cart-panel__body" id="cart-lines"></div>
+        <form class="order-form" id="order-form" novalidate>
+          <h3 class="order-form__title">Оформление заказа</h3>
+
+          <label class="field">
+            <span>Имя *</span>
+            <input type="text" id="order-name" name="name" autocomplete="name" placeholder="Как к вам обращаться">
+          </label>
+
+          <fieldset class="field field--radio">
+            <legend>Способ получения</legend>
+            <label class="radio">
+              <input type="radio" name="method" value="pickup" checked> Самовывоз
+            </label>
+            <label class="radio">
+              <input type="radio" name="method" value="delivery"> Доставка
+            </label>
+          </fieldset>
+
+          <label class="field" id="address-field" hidden>
+            <span>Адрес доставки *</span>
+            <input type="text" id="order-address" name="address" autocomplete="street-address" placeholder="Улица, дом">
+          </label>
+
+          <label class="field">
+            <span>Комментарий</span>
+            <textarea id="order-comment" name="comment" rows="2" placeholder="Пожелания к заказу"></textarea>
+          </label>
+
+          <div class="order-form__actions">
+            <button class="button button--primary button--small" type="button" id="place-order">Заказать</button>
+            <button class="button button--ghost" type="button" id="copy-order">Скопировать заказ</button>
+            <a class="button button--ghost" id="telegram-link" href="#" target="_blank" rel="noopener" hidden>Открыть Telegram</a>
+          </div>
+
+          <p class="order-form__error" id="order-error" role="alert" hidden></p>
+          <p class="order-form__note" id="order-note" role="status" hidden></p>
+          <p class="order-form__hint" id="order-hint" hidden></p>
+          <div class="order-form__manual" id="copy-manual" hidden>
+            <textarea id="copy-manual-text" readonly rows="7" aria-label="Текст заказа для ручного копирования"></textarea>
+            <span>Выделите текст и скопируйте вручную.</span>
+          </div>
+        </form>
+      </div>
+      <div class="cart-panel__foot">
+        <div class="cart-panel__total">
+          <span>Общая сумма</span>
+          <strong id="cart-total">0 ₸</strong>
+        </div>
+        <button class="button button--small" type="button" id="cart-clear">Очистить корзину</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="menu.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
