@@ -411,6 +411,17 @@ body {
   gap: 8px;
 }
 
+.cart-line__head { display: flex; align-items: center; gap: 10px; }
+.cart-line__photo {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--sun-soft);
+  object-fit: cover;
+}
+.cart-line__info { min-width: 0; display: grid; gap: 3px; }
 .cart-line__name { margin: 0; font-size: 15px; font-weight: 700; }
 .cart-line__addons { margin: 0; font-size: 13px; color: var(--muted); }
 .cart-line__bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }

@@ -260,15 +260,33 @@
 
       var card = el("div", "cart-line");
       card.dataset.key = key;
-      card.appendChild(el("p", "cart-line__name", item.name));
+
+      var head = el("div", "cart-line__head");
+      if (item.photo) {
+        var photo = document.createElement("img");
+        photo.className = "cart-line__photo";
+        photo.src = item.photo;
+        photo.alt = item.name;
+        photo.loading = "lazy";
+        photo.addEventListener("error", function () {
+          photo.hidden = true;
+        });
+        head.appendChild(photo);
+      }
+
+      var info = el("div", "cart-line__info");
+      info.appendChild(el("p", "cart-line__name", item.name));
 
       if (line.addonIds.length > 0) {
         var names = line.addonIds.map(function (id) {
           var addon = getAddon(line.itemId, id);
           return addon ? addon.name : "";
         }).filter(Boolean);
-        card.appendChild(el("p", "cart-line__addons", names.join(", ")));
+        info.appendChild(el("p", "cart-line__addons", names.join(", ")));
       }
+
+      head.appendChild(info);
+      card.appendChild(head);
 
       var bottom = el("div", "cart-line__bottom");
       var actions = el("div", "cart-line__actions");
