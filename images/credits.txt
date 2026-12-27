@@ -1,0 +1,12 @@
+Фотографии блюд (свободные лицензии, учебный проект):
+
+sh-chicken.jpg — «Handmade Chicken Shawarma Wrap - Lavash», Andy Li, CC0
+sh-beef.jpg — «A mixed beef and chicken shawarma cut in half», Public Domain (pd.w.org)
+burger.jpg — «Mmm...cheeseburger-special sauce», jeffreyw (Flickr), CC BY 2.0
+shashlik.jpg — «Shashlik», Valters Krontals (Flickr), CC BY 2.0
+baursaki.jpg — «Boortsog», Vidor (Wikimedia Commons), Public Domain
+airan.jpg — «Ayran/airan yogurt drink and sandwich», Sharon Hahn Darlin (Flickr), CC BY 2.0
+tea.jpg — «black tea», Marntzu cook (Flickr), CC BY 2.0
+kompot.jpg — «Delux forest fruit kompot», nvarchar (Flickr), CC BY-SA 2.0
+
+Чтобы поставить фото своей шаурмичной, перезапишите файлы с теми же именами.
