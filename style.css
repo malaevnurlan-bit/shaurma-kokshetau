@@ -24,7 +24,16 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: #fff8ec;
+  background-image:
+    linear-gradient(135deg, rgba(255, 207, 92, 0.18) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(255, 207, 92, 0.18) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(255, 207, 92, 0.18) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(255, 207, 92, 0.18) 25%, #fff8ec 25%),
+    radial-gradient(circle at 18px 18px, rgba(47, 166, 160, 0.10) 2px, transparent 2.5px),
+    radial-gradient(circle at 54px 54px, rgba(240, 124, 98, 0.08) 2px, transparent 2.5px);
+  background-size: 72px 72px, 72px 72px, 72px 72px, 72px 72px, 72px 72px, 72px 72px;
+  background-position: 36px 0, 36px 0, 0 0, 0 0, 0 0, 0 0;
   color: var(--ink);
   font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
   line-height: 1.5;
@@ -33,14 +42,15 @@ body {
 
 /* Казахский орнамент: повторяющийся мотив «кошкар муйиз» по верхней кромке */
 .ornament {
-  height: 14px;
+  height: 18px;
   background-color: var(--sky);
   background-image:
     linear-gradient(45deg, transparent 42%, var(--sun) 42%, var(--sun) 58%, transparent 58%),
-    linear-gradient(-45deg, transparent 42%, var(--sun) 42%, var(--sun) 58%, transparent 58%);
-  background-size: 28px 14px;
+    linear-gradient(-45deg, transparent 42%, var(--sun) 42%, var(--sun) 58%, transparent 58%),
+    linear-gradient(90deg, rgba(255,255,255,0.18) 1px, transparent 1px);
+  background-size: 28px 14px, 28px 14px, 28px 18px;
   background-repeat: repeat-x;
-  background-position: 0 0;
+  background-position: 0 2px, 0 2px, 0 0;
 }
 
 .container {
@@ -63,6 +73,44 @@ body {
   gap: 12px;
   padding-top: 12px;
   padding-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 10px rgba(35, 49, 58, 0.04);
+}
+
+.lang-switch__btn {
+  min-width: 42px;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lang-switch__btn.is-active {
+  background: var(--sky-soft);
+  color: var(--sky-dark);
 }
 
 .brand {
@@ -270,6 +318,21 @@ body {
 .item-card__name { margin: 0; font-size: 16px; font-weight: 700; }
 .item-card__price { font-size: 17px; font-weight: 800; color: var(--sky-dark); white-space: nowrap; }
 .item-card__desc { margin: 0; font-size: 14px; color: var(--muted); }
+
+.item-card__photo-wrap {
+  margin: -4px -4px 2px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--sun-soft);
+  border: 1px solid #f4e8d2;
+}
+
+.item-card__photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
 
 /* Добавки к шаурме */
 .addons { display: grid; gap: 6px; padding: 10px; border-radius: 14px; background: var(--sun-soft); }

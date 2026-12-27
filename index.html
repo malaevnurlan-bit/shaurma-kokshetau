@@ -14,11 +14,17 @@
       <a class="brand" href="#top">
         <span class="brand__mark" aria-hidden="true">☀</span>
         <span class="brand__text">
-          <strong>Шаурма</strong>
-          <small>Кокшетау</small>
+          <strong data-i18n="brandName">Шаурма</strong>
+          <small data-i18n="brandCity">Кокшетау</small>
         </span>
       </a>
-      <a class="topbar__link" href="#contacts">Контакты</a>
+      <div class="topbar__actions">
+        <div class="lang-switch" aria-label="Язык / Тіл">
+          <button class="lang-switch__btn is-active" type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <button class="lang-switch__btn" type="button" data-lang="kk" aria-pressed="false">KZ</button>
+        </div>
+        <a class="topbar__link" href="#contacts" data-i18n="navContacts">Контакты</a>
+      </div>
     </div>
   </header>
 
@@ -27,13 +33,13 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__content">
-          <p class="hero__eyebrow">Вкусно и по-домашнему</p>
-          <h1>Шаурма <span>в Кокшетау</span></h1>
-          <p class="hero__lead">Горячая, сочная и всегда свежая. Собрали меню — выбирайте то, что настроение просит.</p>
-          <a class="button button--primary" href="#menu">Собрать заказ</a>
+          <p class="hero__eyebrow" data-i18n="heroEyebrow">Вкусно и по-домашнему</p>
+          <h1><span data-i18n="heroTitle">Шаурма</span> <span class="hero__city" data-i18n="heroCity">в Кокшетау</span></h1>
+          <p class="hero__lead" data-i18n="heroLead">Горячая, сочная и всегда свежая. Собрали меню — выбирайте то, что настроение просит.</p>
+          <a class="button button--primary" href="#menu" data-i18n="heroCta">Собрать заказ</a>
           <div class="hero__facts">
-            <span>🕘 Ежедневно 9:00–23:00</span>
-            <span>📍 ул. Абая, 23</span>
+            <span data-i18n="heroHours">🕘 Ежедневно 9:00–23:00</span>
+            <span data-i18n="heroAddress">📍 ул. Абая, 23</span>
           </div>
         </div>
         <div class="hero__picture" aria-hidden="true">
@@ -45,7 +51,7 @@
               <span class="plate__sparkle plate__sparkle--3">✦</span>
             </div>
           </div>
-          <div class="hero__tag">Сделано с душой</div>
+          <div class="hero__tag" data-i18n="heroTag">Сделано с душой</div>
         </div>
       </div>
     </section>
@@ -54,9 +60,9 @@
     <section class="menu" id="menu">
       <div class="container">
         <div class="section-head">
-          <p class="section-head__eyebrow">Выбирайте</p>
-          <h2>Наше меню</h2>
-          <p class="section-head__text">Все цены в тенге. Добавляйте позиции — внизу посчитаем сумму заказа.</p>
+          <p class="section-head__eyebrow" data-i18n="menuEyebrow">Выбирайте</p>
+          <h2 data-i18n="menuTitle">Наше меню</h2>
+          <p class="section-head__text" data-i18n="menuText">Все цены в тенге. Добавляйте позиции — внизу посчитаем сумму заказа.</p>
         </div>
 
         <div class="menu__sections" id="menu-sections">
@@ -69,19 +75,19 @@
     <section class="contacts" id="contacts">
       <div class="container">
         <div class="section-head">
-          <p class="section-head__eyebrow">Заходите</p>
-          <h2>Контакты</h2>
+          <p class="section-head__eyebrow" data-i18n="contactsEyebrow">Заходите</p>
+          <h2 data-i18n="contactsTitle">Контакты</h2>
         </div>
         <div class="contacts__grid">
           <div class="contact-card">
             <span class="contact-card__icon" aria-hidden="true">📍</span>
-            <h3>Адрес</h3>
-            <p>Город Кокшетау<br>улица Абая, дом 23</p>
+            <h3 data-i18n="addressTitle">Адрес</h3>
+            <p data-i18n="addressText" data-i18n-html="1">Город Кокшетау<br>улица Абая, дом 23</p>
           </div>
           <div class="contact-card">
             <span class="contact-card__icon" aria-hidden="true">🕘</span>
-            <h3>Часы работы</h3>
-            <p>Ежедневно<br>с 9:00 до 23:00</p>
+            <h3 data-i18n="hoursTitle">Часы работы</h3>
+            <p data-i18n="hoursText" data-i18n-html="1">Ежедневно<br>с 9:00 до 23:00</p>
           </div>
         </div>
       </div>
@@ -90,8 +96,8 @@
 
   <footer class="footer">
     <div class="container footer__inner">
-      <span>Шаурма · Кокшетау</span>
-      <span>Учебный проект</span>
+      <span data-i18n="footerBrand">Шаурма · Кокшетау</span>
+      <span data-i18n="footerNote">Учебный проект</span>
     </div>
   </footer>
 
@@ -102,7 +108,7 @@
         <strong id="order-count">0 позиций</strong>
         <span class="order-bar__sum" id="order-sum">0 ₸</span>
       </div>
-      <button class="button button--ghost" type="button" id="cart-open">Корзина</button>
+      <button class="button button--ghost" type="button" id="cart-open" data-i18n="cartButton">Корзина</button>
     </div>
   </div>
 
@@ -110,60 +116,60 @@
   <div class="cart-overlay" id="cart-overlay" hidden>
     <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
       <div class="cart-panel__head">
-        <h2 id="cart-title">Корзина</h2>
-        <button class="cart-panel__close" type="button" id="cart-close" aria-label="Закрыть корзину">✕</button>
+        <h2 id="cart-title" data-i18n="cartTitle">Корзина</h2>
+        <button class="cart-panel__close" type="button" id="cart-close" aria-label="Закрыть корзину" data-i18n-aria="closeCart">✕</button>
       </div>
       <div class="cart-panel__scroll">
         <div class="cart-panel__body" id="cart-lines"></div>
         <form class="order-form" id="order-form" novalidate>
-          <h3 class="order-form__title">Оформление заказа</h3>
+          <h3 class="order-form__title" data-i18n="checkoutTitle">Оформление заказа</h3>
 
           <label class="field">
-            <span>Имя *</span>
-            <input type="text" id="order-name" name="name" autocomplete="name" placeholder="Как к вам обращаться">
+            <span data-i18n="nameLabel">Имя *</span>
+            <input type="text" id="order-name" name="name" autocomplete="name" placeholder="Как к вам обращаться" data-i18n-placeholder="namePlaceholder">
           </label>
 
           <fieldset class="field field--radio">
-            <legend>Способ получения</legend>
+            <legend data-i18n="methodLabel">Способ получения</legend>
             <label class="radio">
-              <input type="radio" name="method" value="pickup" checked> Самовывоз
+              <input type="radio" name="method" value="pickup" checked> <span data-i18n="pickup">Самовывоз</span>
             </label>
             <label class="radio">
-              <input type="radio" name="method" value="delivery"> Доставка
+              <input type="radio" name="method" value="delivery"> <span data-i18n="delivery">Доставка</span>
             </label>
           </fieldset>
 
           <label class="field" id="address-field" hidden>
-            <span>Адрес доставки *</span>
-            <input type="text" id="order-address" name="address" autocomplete="street-address" placeholder="Улица, дом">
+            <span data-i18n="addressLabel">Адрес доставки *</span>
+            <input type="text" id="order-address" name="address" autocomplete="street-address" placeholder="Улица, дом" data-i18n-placeholder="addressPlaceholder">
           </label>
 
           <label class="field">
-            <span>Комментарий</span>
-            <textarea id="order-comment" name="comment" rows="2" placeholder="Пожелания к заказу"></textarea>
+            <span data-i18n="commentLabel">Комментарий</span>
+            <textarea id="order-comment" name="comment" rows="2" placeholder="Пожелания к заказу" data-i18n-placeholder="commentPlaceholder"></textarea>
           </label>
 
           <div class="order-form__actions">
-            <button class="button button--primary button--small" type="button" id="place-order">Заказать</button>
-            <button class="button button--ghost" type="button" id="copy-order">Скопировать заказ</button>
-            <a class="button button--ghost" id="telegram-link" href="#" target="_blank" rel="noopener" hidden>Открыть Telegram</a>
+            <button class="button button--primary button--small" type="button" id="place-order" data-i18n="orderButton">Заказать</button>
+            <button class="button button--ghost" type="button" id="copy-order" data-i18n="copyButton">Скопировать заказ</button>
+            <a class="button button--ghost" id="telegram-link" href="#" target="_blank" rel="noopener" hidden data-i18n="openTelegram">Открыть Telegram</a>
           </div>
 
           <p class="order-form__error" id="order-error" role="alert" hidden></p>
           <p class="order-form__note" id="order-note" role="status" hidden></p>
           <p class="order-form__hint" id="order-hint" hidden></p>
           <div class="order-form__manual" id="copy-manual" hidden>
-            <textarea id="copy-manual-text" readonly rows="7" aria-label="Текст заказа для ручного копирования"></textarea>
-            <span>Выделите текст и скопируйте вручную.</span>
+            <textarea id="copy-manual-text" readonly rows="7" aria-label="Текст заказа для ручного копирования" data-i18n-aria="manualCopyAria"></textarea>
+            <span data-i18n="manualCopyHint">Выделите текст и скопируйте вручную.</span>
           </div>
         </form>
       </div>
       <div class="cart-panel__foot">
         <div class="cart-panel__total">
-          <span>Общая сумма</span>
+          <span data-i18n="totalLabel">Общая сумма</span>
           <strong id="cart-total">0 ₸</strong>
         </div>
-        <button class="button button--small" type="button" id="cart-clear">Очистить корзину</button>
+        <button class="button button--small" type="button" id="cart-clear" data-i18n="clearCart">Очистить корзину</button>
       </div>
     </div>
   </div>

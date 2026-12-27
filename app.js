@@ -1,12 +1,174 @@
-/* Поведение страницы: показывает меню из menu.js и хранит корзину в localStorage. */
+﻿/* Поведение страницы: меню из menu.js, корзина в localStorage, два языка (RU/KZ). */
 (function () {
   "use strict";
 
   var STORAGE_KEY = "shaurma-cart-v1";
+  var LANG_KEY = "shaurma-lang-v1";
   var TELEGRAM_USERNAME = "Nurlan"; // ник в Telegram без @
   var MAX_QTY = 99;
   var menuData = Array.isArray(window.MENU) ? window.MENU : [];
   var cart = {}; // ключ строки -> { itemId, addonIds, qty }
+
+  var I18N = {
+    ru: {
+      pageTitle: "Шаурма — Кокшетау",
+      brandName: "Шаурма",
+      brandCity: "Кокшетау",
+      navContacts: "Контакты",
+      heroEyebrow: "Вкусно и по-домашнему",
+      heroTitle: "Шаурма",
+      heroCity: "в Кокшетау",
+      heroLead: "Горячая, сочная и всегда свежая. Собрали меню — выбирайте то, что настроение просит.",
+      heroCta: "Собрать заказ",
+      heroHours: "🕘 Ежедневно 9:00–23:00",
+      heroAddress: "📍 ул. Абая, 23",
+      heroTag: "Сделано с душой",
+      menuEyebrow: "Выбирайте",
+      menuTitle: "Наше меню",
+      menuText: "Все цены в тенге. Добавляйте позиции — внизу посчитаем сумму заказа.",
+      contactsEyebrow: "Заходите",
+      contactsTitle: "Контакты",
+      addressTitle: "Адрес",
+      addressText: "Город Кокшетау<br>улица Абая, дом 23",
+      hoursTitle: "Часы работы",
+      hoursText: "Ежедневно<br>с 9:00 до 23:00",
+      footerBrand: "Шаурма · Кокшетау",
+      footerNote: "Учебный проект",
+      cartButton: "Корзина",
+      cartTitle: "Корзина",
+      closeCart: "Закрыть корзину",
+      checkoutTitle: "Оформление заказа",
+      nameLabel: "Имя *",
+      namePlaceholder: "Как к вам обращаться",
+      methodLabel: "Способ получения",
+      pickup: "Самовывоз",
+      delivery: "Доставка",
+      addressLabel: "Адрес доставки *",
+      addressPlaceholder: "Улица, дом",
+      commentLabel: "Комментарий",
+      commentPlaceholder: "Пожелания к заказу",
+      orderButton: "Заказать",
+      copyButton: "Скопировать заказ",
+      openTelegram: "Открыть Telegram",
+      manualCopyAria: "Текст заказа для ручного копирования",
+      manualCopyHint: "Выделите текст и скопируйте вручную.",
+      totalLabel: "Общая сумма",
+      clearCart: "Очистить корзину",
+      add: "Добавить",
+      addonsFallback: "Добавки",
+      cartEmpty: "Корзина пуста. Выберите что-нибудь из меню.",
+      remove: "Удалить",
+      decrease: "Уменьшить: ",
+      increase: "Увеличить: ",
+      posOne: "позиция",
+      posFew: "позиции",
+      posMany: "позиций",
+      nameError: "Укажите имя — это обязательное поле.",
+      addressError: "Для доставки укажите адрес.",
+      emptyOrderError: "Корзина пуста. Добавьте позиции из меню.",
+      copySuccess: "Текст заказа скопирован. Вставьте его в Telegram.",
+      copyFail: "Не удалось скопировать автоматически. Скопируйте текст ниже вручную.",
+      orderNote: "Нажмите \"Отправить\" в Telegram",
+      orderHintBlocked: "Вкладка не открылась автоматически. Нажмите «Открыть Telegram» или «Скопировать заказ».",
+      msgTitle: "Заказ из «Шаурма», Кокшетау",
+      msgTotal: "Общая сумма",
+      msgName: "Имя",
+      msgMethod: "Способ получения",
+      msgAddress: "Адрес",
+      msgComment: "Комментарий",
+      msgPickup: "Самовывоз",
+      msgDelivery: "Доставка",
+      msgNoAddress: "—",
+      msgNoComment: "—"
+    },
+    kk: {
+      pageTitle: "Шаурма — Көкшетау",
+      brandName: "Шаурма",
+      brandCity: "Көкшетау",
+      navContacts: "Байланыс",
+      heroEyebrow: "Дәмді әрі үйдегідей",
+      heroTitle: "Шаурма",
+      heroCity: "Көкшетауда",
+      heroLead: "Ыстық, шырынды әрі әрқашан жаңа. Мәзір дайын — көңіліңіз қалағанды таңдаңыз.",
+      heroCta: "Тапсырыс жинау",
+      heroHours: "🕘 Күн сайын 9:00–23:00",
+      heroAddress: "📍 Абай к-сі, 23",
+      heroTag: "Жанашырлықпен дайындалған",
+      menuEyebrow: "Таңдаңыз",
+      menuTitle: "Біздің мәзір",
+      menuText: "Барлық баға теңгемен. Позицияларды қосыңыз — сомасын төменде есептейміз.",
+      contactsEyebrow: "Келіңіз",
+      contactsTitle: "Байланыс",
+      addressTitle: "Мекенжай",
+      addressText: "Көкшетау қаласы<br>Абай көшесі, 23-үй",
+      hoursTitle: "Жұмыс уақыты",
+      hoursText: "Күн сайын<br>9:00–23:00",
+      footerBrand: "Шаурма · Көкшетау",
+      footerNote: "Оқу жобасы",
+      cartButton: "Себет",
+      cartTitle: "Себет",
+      closeCart: "Себетті жабу",
+      checkoutTitle: "Тапсырысты рәсімдеу",
+      nameLabel: "Аты *",
+      namePlaceholder: "Сізге қалай хабарласамыз",
+      methodLabel: "Алу тәсілі",
+      pickup: "Өзі алып кету",
+      delivery: "Жеткізу",
+      addressLabel: "Жеткізу мекенжайы *",
+      addressPlaceholder: "Көше, үй",
+      commentLabel: "Түсініктеме",
+      commentPlaceholder: "Тапсырысқа тілегіңіз",
+      orderButton: "Тапсырыс беру",
+      copyButton: "Тапсырысты көшіру",
+      openTelegram: "Telegram ашу",
+      manualCopyAria: "Қолмен көшіру үшін тапсырыс мәтіні",
+      manualCopyHint: "Мәтінді белгілеп, қолмен көшіріңіз.",
+      totalLabel: "Жалпы сома",
+      clearCart: "Себетті тазалау",
+      add: "Қосу",
+      addonsFallback: "Қосымшалар",
+      cartEmpty: "Себет бос. Мәзірден бірдеңе таңдаңыз.",
+      remove: "Өшіру",
+      decrease: "Азайту: ",
+      increase: "Көбейту: ",
+      posOne: "позиция",
+      posFew: "позиция",
+      posMany: "позиция",
+      nameError: "Атыңызды жазыңыз — бұл міндетті өріс.",
+      addressError: "Жеткізу үшін мекенжайды жазыңыз.",
+      emptyOrderError: "Себет бос. Мәзірден позиция қосыңыз.",
+      copySuccess: "Тапсырыс мәтіні көшірілді. Оны Telegram-ға қойыңыз.",
+      copyFail: "Автоматты көшіру сәтсіз болды. Төмендегі мәтінді қолмен көшіріңіз.",
+      orderNote: "Telegram-да \"Жіберу\" батырмасын басыңыз",
+      orderHintBlocked: "Қойынды автоматты ашылмады. «Telegram ашу» немесе «Тапсырысты көшіру» батырмасын басыңыз.",
+      msgTitle: "«Шаурма», Көкшетау тапсырысы",
+      msgTotal: "Жалпы сома",
+      msgName: "Аты",
+      msgMethod: "Алу тәсілі",
+      msgAddress: "Мекенжай",
+      msgComment: "Түсініктеме",
+      msgPickup: "Өзі алып кету",
+      msgDelivery: "Жеткізу",
+      msgNoAddress: "—",
+      msgNoComment: "—"
+    }
+  };
+
+  var currentLang = "ru";
+  try {
+    var savedLang = window.localStorage.getItem(LANG_KEY);
+    if (savedLang === "kk" || savedLang === "ru") currentLang = savedLang;
+  } catch (err) {}
+
+  function t(key) {
+    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ru[key] || key;
+  }
+
+  function pick(obj, base) {
+    if (!obj) return "";
+    if (currentLang === "kk") return obj[base + "Kk"] || obj[base] || "";
+    return obj[base] || "";
+  }
 
   var sectionsEl = document.getElementById("menu-sections");
   var barEl = document.getElementById("order-bar");
@@ -43,10 +205,11 @@
   });
 
   function formatPrice(value) {
-    return new Intl.NumberFormat("ru-RU").format(value) + " ₸";
+    return new Intl.NumberFormat(currentLang === "kk" ? "kk-KZ" : "ru-RU").format(value) + " ₸";
   }
 
   function plural(n, one, few, many) {
+    if (currentLang === "kk") return one;
     var m10 = n % 10;
     var m100 = n % 100;
     if (m10 === 1 && m100 !== 11) return one;
@@ -119,32 +282,34 @@
       var saved = JSON.parse(raw);
       if (!Array.isArray(saved)) throw new Error("not an array");
 
-      var result = {};
+      var next = {};
       saved.forEach(function (entry) {
-        if (!entry || typeof entry !== "object") throw new Error("bad entry");
-        if (typeof entry.itemId !== "string" || !itemMap[entry.itemId]) throw new Error("unknown item");
-        if (!Array.isArray(entry.addons)) throw new Error("bad addons");
-        if (typeof entry.qty !== "number" || !isFinite(entry.qty) ||
-            entry.qty < 1 || entry.qty > MAX_QTY || Math.floor(entry.qty) !== entry.qty) {
-          throw new Error("bad qty");
-        }
+        if (!entry || typeof entry !== "object") return;
+        if (typeof entry.itemId !== "string" || !itemMap[entry.itemId]) return;
+
+        var qty = Number(entry.qty);
+        if (!Number.isFinite(qty) || qty < 1) return;
+        qty = Math.min(MAX_QTY, Math.floor(qty));
 
         var addonIds = [];
-        entry.addons.forEach(function (id) {
-          if (typeof id !== "string" || !getAddon(entry.itemId, id)) throw new Error("unknown addon");
-          if (addonIds.indexOf(id) === -1) addonIds.push(id);
-        });
-
-        addonIds = sortedCopy(addonIds);
-        var key = makeKey(entry.itemId, addonIds);
-        if (!result[key]) {
-          result[key] = { itemId: entry.itemId, addonIds: addonIds, qty: entry.qty };
+        if (Array.isArray(entry.addons)) {
+          entry.addons.forEach(function (id) {
+            if (typeof id !== "string") return;
+            if (getAddon(entry.itemId, id) && addonIds.indexOf(id) === -1) addonIds.push(id);
+          });
         }
+
+        next[makeKey(entry.itemId, addonIds)] = {
+          itemId: entry.itemId,
+          addonIds: sortedCopy(addonIds),
+          qty: qty
+        };
       });
-      return result;
+      return next;
     } catch (err) {
-      // Данные испорчены — начинаем с пустой корзины.
-      try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      try {
+        window.localStorage.removeItem(STORAGE_KEY);
+      } catch (removeErr) {}
       return {};
     }
   }
@@ -164,13 +329,14 @@
   /* --- Меню --- */
 
   function renderMenu() {
+    sectionsEl.textContent = "";
     menuData.forEach(function (section) {
       var block = el("section", "menu-section");
       block.id = "section-" + section.id;
 
       var head = el("div", "menu-section__head");
       head.appendChild(el("span", "menu-section__emoji", section.emoji || "✦"));
-      head.appendChild(el("h3", "", section.title));
+      head.appendChild(el("h3", "", pick(section, "title")));
       block.appendChild(head);
 
       var list = el("div", "menu-items");
@@ -178,18 +344,33 @@
         var card = el("article", "item-card");
         card.dataset.itemId = item.id;
 
+        if (item.photo) {
+          var photoWrap = el("div", "item-card__photo-wrap");
+          var photo = document.createElement("img");
+          photo.className = "item-card__photo";
+          photo.src = item.photo;
+          photo.alt = pick(item, "name");
+          photo.loading = "lazy";
+          photo.addEventListener("error", function () {
+            photoWrap.hidden = true;
+          });
+          photoWrap.appendChild(photo);
+          card.appendChild(photoWrap);
+        }
+
         var top = el("div", "item-card__top");
-        top.appendChild(el("h4", "item-card__name", item.name));
+        top.appendChild(el("h4", "item-card__name", pick(item, "name")));
         top.appendChild(el("span", "item-card__price", formatPrice(item.price)));
         card.appendChild(top);
 
-        if (item.description) {
-          card.appendChild(el("p", "item-card__desc", item.description));
+        var desc = pick(item, "description");
+        if (desc) {
+          card.appendChild(el("p", "item-card__desc", desc));
         }
 
         if (Array.isArray(section.addons) && section.addons.length > 0) {
           var addons = el("div", "addons");
-          addons.appendChild(el("p", "addons__title", "Добавки к шаурме"));
+          addons.appendChild(el("p", "addons__title", pick(section, "addonsTitle") || t("addonsFallback")));
           section.addons.forEach(function (addon, index) {
             var label = el("label", "addon");
             var input = document.createElement("input");
@@ -197,7 +378,7 @@
             input.value = addon.id;
             input.id = "addon-" + item.id + "-" + index;
             label.appendChild(input);
-            label.appendChild(el("span", "addon__name", addon.name));
+            label.appendChild(el("span", "addon__name", pick(addon, "name")));
             label.appendChild(el("span", "addon__price", "+" + formatPrice(addon.price)));
             addons.appendChild(label);
           });
@@ -205,7 +386,7 @@
         }
 
         var controls = el("div", "item-card__controls");
-        var add = el("button", "item-card__add", "Добавить");
+        var add = el("button", "item-card__add", t("add"));
         add.type = "button";
         add.dataset.action = "add";
         controls.appendChild(add);
@@ -266,7 +447,7 @@
         var photo = document.createElement("img");
         photo.className = "cart-line__photo";
         photo.src = item.photo;
-        photo.alt = item.name;
+        photo.alt = pick(item, "name");
         photo.loading = "lazy";
         photo.addEventListener("error", function () {
           photo.hidden = true;
@@ -275,12 +456,12 @@
       }
 
       var info = el("div", "cart-line__info");
-      info.appendChild(el("p", "cart-line__name", item.name));
+      info.appendChild(el("p", "cart-line__name", pick(item, "name")));
 
       if (line.addonIds.length > 0) {
         var names = line.addonIds.map(function (id) {
           var addon = getAddon(line.itemId, id);
-          return addon ? addon.name : "";
+          return addon ? pick(addon, "name") : "";
         }).filter(Boolean);
         info.appendChild(el("p", "cart-line__addons", names.join(", ")));
       }
@@ -294,16 +475,16 @@
       var minus = el("button", "qty__btn", "−");
       minus.type = "button";
       minus.dataset.action = "minus";
-      minus.setAttribute("aria-label", "Уменьшить: " + item.name);
+      minus.setAttribute("aria-label", t("decrease") + pick(item, "name"));
 
       var value = el("span", "qty__value", String(line.qty));
 
       var plus = el("button", "qty__btn", "+");
       plus.type = "button";
       plus.dataset.action = "plus";
-      plus.setAttribute("aria-label", "Увеличить: " + item.name);
+      plus.setAttribute("aria-label", t("increase") + pick(item, "name"));
 
-      var remove = el("button", "cart-line__remove", "Удалить");
+      var remove = el("button", "cart-line__remove", t("remove"));
       remove.type = "button";
       remove.dataset.action = "remove";
 
@@ -319,11 +500,11 @@
     });
 
     if (keys.length === 0) {
-      cartLinesEl.appendChild(el("p", "cart-empty", "Корзина пуста. Выберите что-нибудь из меню."));
+      cartLinesEl.appendChild(el("p", "cart-empty", t("cartEmpty")));
     }
 
     barEl.hidden = count === 0;
-    countEl.textContent = count + " " + plural(count, "позиция", "позиции", "позиций");
+    countEl.textContent = count + " " + plural(count, t("posOne"), t("posFew"), t("posMany"));
     sumEl.textContent = formatPrice(total);
     cartTotalEl.textContent = formatPrice(total);
     hideOrderMessages();
@@ -367,6 +548,7 @@
   cartOverlay.addEventListener("click", function (event) {
     if (event.target === cartOverlay) closeCart();
   });
+
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && !cartOverlay.hidden) closeCart();
   });
@@ -378,7 +560,59 @@
     closeCart();
   });
 
+  /* --- Язык --- */
+
+  function applyStaticLang() {
+    document.documentElement.lang = currentLang;
+    document.title = t("pageTitle");
+    document.querySelectorAll("[data-i18n]").forEach(function (node) {
+      var key = node.getAttribute("data-i18n");
+      var value = t(key);
+      if (node.getAttribute("data-i18n-html") === "1") node.innerHTML = value;
+      else node.textContent = value;
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (node) {
+      node.setAttribute("placeholder", t(node.getAttribute("data-i18n-placeholder")));
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
+      node.setAttribute("aria-label", t(node.getAttribute("data-i18n-aria")));
+    });
+    document.querySelectorAll("[data-lang]").forEach(function (btn) {
+      var active = btn.getAttribute("data-lang") === currentLang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function setLang(lang) {
+    currentLang = lang === "kk" ? "kk" : "ru";
+    try { window.localStorage.setItem(LANG_KEY, currentLang); } catch (err) {}
+    applyStaticLang();
+    renderMenu();
+    renderCart();
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setLang(btn.getAttribute("data-lang"));
+    });
+  });
+
   /* --- Оформление заказа --- */
+
+  function getMethod() {
+    var checked = orderForm.querySelector('input[name="method"]:checked');
+    return checked ? checked.value : "pickup";
+  }
+
+  function syncMethodUI() {
+    var delivery = getMethod() === "delivery";
+    addressField.hidden = !delivery;
+  }
+
+  orderForm.addEventListener("change", function (event) {
+    if (event.target && event.target.name === "method") syncMethodUI();
+  });
 
   function hideOrderMessages() {
     orderError.hidden = true;
@@ -421,97 +655,97 @@
     revealFeedback(orderNote);
   }
 
-  function getMethod() {
-    var checked = orderForm.querySelector('input[name="method"]:checked');
-    return checked ? checked.value : "pickup";
-  }
-
-  function updateAddressField() {
-    addressField.hidden = getMethod() !== "delivery";
-    hideOrderMessages();
-  }
-
-  function validateOrder() {
-    if (Object.keys(cart).length === 0) {
-      showOrderError("Корзина пуста. Добавьте позиции из меню.");
-      return false;
-    }
-    if (!nameEl.value.trim()) {
-      showOrderError("Укажите имя — это обязательное поле.");
-      safeFocus(nameEl);
-      return false;
-    }
-    if (getMethod() === "delivery" && !addressEl.value.trim()) {
-      showOrderError("Для доставки укажите адрес.");
-      safeFocus(addressEl);
-      return false;
-    }
-    hideOrderMessages();
-    return true;
-  }
-
-  function buildOrderText() {
-    var lines = ["Заказ из «Шаурма», Кокшетау", ""];
+  function collectLines() {
+    var lines = [];
     var total = 0;
-    var number = 1;
-
     Object.keys(cart).forEach(function (key) {
       var line = cart[key];
       var item = itemMap[line.itemId];
       if (!item) return;
-
-      var lineSum = unitPrice(line.itemId, line.addonIds) * line.qty;
+      var addonNames = line.addonIds.map(function (id) {
+        var addon = getAddon(line.itemId, id);
+        return addon ? pick(addon, "name") : "";
+      }).filter(Boolean);
+      var price = unitPrice(line.itemId, line.addonIds);
+      var lineSum = price * line.qty;
       total += lineSum;
-
-      var addonsText = "";
-      if (line.addonIds.length > 0) {
-        var names = line.addonIds.map(function (id) {
-          var addon = getAddon(line.itemId, id);
-          return addon ? addon.name : "";
-        }).filter(Boolean);
-        if (names.length > 0) addonsText = " (" + names.join(", ") + ")";
-      }
-
-      lines.push(number + ". " + item.name + addonsText + " × " + line.qty + " — " + formatPrice(lineSum));
-      number++;
+      lines.push({ name: pick(item, "name"), addons: addonNames, qty: line.qty, lineSum: lineSum });
     });
-
-    var delivery = getMethod() === "delivery";
-    lines.push("");
-    lines.push("Общая сумма: " + formatPrice(total));
-    lines.push("Имя: " + nameEl.value.trim());
-    lines.push("Способ получения: " + (delivery ? "Доставка" : "Самовывоз"));
-    lines.push("Адрес: " + (delivery ? addressEl.value.trim() : "—"));
-    lines.push("Комментарий: " + (commentEl.value.trim() || "—"));
-    return lines.join("\n");
+    return { lines: lines, total: total };
   }
 
-  function legacyCopy(text) {
-    var area = document.createElement("textarea");
-    area.value = text;
-    area.style.position = "fixed";
-    area.style.opacity = "0";
-    document.body.appendChild(area);
-    area.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) {}
-    document.body.removeChild(area);
-    return ok;
+  function buildOrderText() {
+    var data = collectLines();
+    var name = nameEl.value.trim();
+    var method = getMethod();
+    var address = addressEl.value.trim();
+    var comment = commentEl.value.trim();
+
+    var text = t("msgTitle") + "\n\n";
+    data.lines.forEach(function (line, index) {
+      var label = line.name;
+      if (line.addons.length > 0) label += " (" + line.addons.join(", ") + ")";
+      text += (index + 1) + ". " + label + " × " + line.qty + " — " + formatPrice(line.lineSum) + "\n";
+    });
+    text += "\n" + t("msgTotal") + ": " + formatPrice(data.total) + "\n";
+    text += t("msgName") + ": " + name + "\n";
+    text += t("msgMethod") + ": " + (method === "delivery" ? t("msgDelivery") : t("msgPickup")) + "\n";
+    text += t("msgAddress") + ": " + (method === "delivery" ? address : t("msgNoAddress")) + "\n";
+    text += t("msgComment") + ": " + (comment || t("msgNoComment"));
+    return text;
   }
 
-  function copyOrderText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).catch(function () {
-        return legacyCopy(text);
-      });
+  function validateOrder() {
+    if (Object.keys(cart).length === 0) {
+      showOrderError(t("emptyOrderError"));
+      return false;
     }
-    return Promise.resolve(legacyCopy(text));
+    if (!nameEl.value.trim()) {
+      showOrderError(t("nameError"));
+      safeFocus(nameEl);
+      return false;
+    }
+    if (getMethod() === "delivery" && !addressEl.value.trim()) {
+      showOrderError(t("addressError"));
+      safeFocus(addressEl);
+      return false;
+    }
+    return true;
   }
 
-  orderForm.querySelectorAll('input[name="method"]').forEach(function (radio) {
-    radio.addEventListener("change", updateAddressField);
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      try {
+        var ok = document.execCommand("copy");
+        document.body.removeChild(area);
+        if (ok) resolve();
+        else reject(new Error("copy failed"));
+      } catch (err) {
+        document.body.removeChild(area);
+        reject(err);
+      }
+    });
+  }
+
+  copyBtn.addEventListener("click", function () {
+    if (!validateOrder()) return;
+    var text = buildOrderText();
+    copyText(text).then(function () {
+      showOrderNote(t("copySuccess"));
+    }).catch(function () {
+      showOrderError(t("copyFail"), text);
+    });
   });
-  orderForm.addEventListener("input", hideOrderMessages);
 
   function handleOrder() {
     if (!validateOrder()) return;
@@ -527,12 +761,12 @@
       opened = null;
     }
 
-    showOrderNote('Нажмите "Отправить" в Telegram');
+    showOrderNote(t("orderNote"));
     if (!opened) {
       // Если блокировщик окон или песочница не дали открыть вкладку,
       // показываем обычную ссылку — клик по ней открывает вкладку всегда.
       telegramLink.hidden = false;
-      orderHint.textContent = "Вкладка не открылась автоматически. Нажмите «Открыть Telegram» или «Скопировать заказ».";
+      orderHint.textContent = t("orderHintBlocked");
       orderHint.hidden = false;
     }
   }
@@ -543,16 +777,11 @@
     handleOrder();
   });
 
-  copyBtn.addEventListener("click", function () {
-    if (!validateOrder()) return;
-    var text = buildOrderText();
-    copyOrderText(text).then(function (ok) {
-      if (ok === false) showOrderError("Не удалось скопировать автоматически. Скопируйте текст ниже вручную.", text);
-      else showOrderNote("Текст заказа скопирован. Вставьте его в Telegram.");
-    });
-  });
+  /* --- Запуск --- */
 
   cart = loadCart();
+  applyStaticLang();
   renderMenu();
+  syncMethodUI();
   renderCart();
 })();
